@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { experiences } from '../data/portfolio';
 import { useInView } from '../hooks/useInView';
 
@@ -41,15 +40,13 @@ function ExperienceCard({ exp, index }: { exp: typeof experiences[0]; index: num
   return (
     <div
       ref={ref as React.RefObject<HTMLDivElement>}
-      className={`md:pl-20 relative transition-all duration-700 ${
-        inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-      }`}
+      className={`md:pl-20 relative transition-all duration-700 ${inView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+        }`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
       {/* Dot on timeline */}
-      <div className={`absolute left-0 md:left-8 top-2 w-3 h-3 rounded-full border-2 -translate-x-1/2 hidden md:block transition-colors ${
-        exp.current ? 'border-accent bg-accent shadow-[0_0_12px_rgba(110,231,247,0.6)]' : 'border-border bg-surface'
-      }`} />
+      <div className={`absolute left-0 md:left-8 top-2 w-3 h-3 rounded-full border-2 -translate-x-1/2 hidden md:block transition-colors ${exp.current ? 'border-accent bg-accent shadow-[0_0_12px_rgba(110,231,247,0.6)]' : 'border-border bg-surface'
+        }`} />
 
       <div className={`gradient-border rounded-2xl bg-surface p-6 lg:p-8 hover:bg-surface/80 transition-all duration-300 group`}>
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-6">
