@@ -2,12 +2,37 @@ import { useEffect, useState } from "react";
 import { useGetHeroData } from "../hooks/useHeroData";
 import Loading from "./Loading";
 
+const socket = new WebSocket(import.meta.env.VITE_WEBSOCKET_URL);
+
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [typing, setTyping] = useState(true);
+  const [liveVisitCount, setLiveVisitCount] = useState(0);
 
   const { loading, personalInfo } = useGetHeroData();
+
+  useEffect(() => {
+    socket.onopen = () => {
+      console.log("ws connected");
+      socket.send(
+        JSON.stringify({
+          event: "broadcast-frontend-visit",
+        }),
+      );
+    };
+    socket.onmessage = (event) => {
+      const message = event.data ? JSON.parse(event.data) : null;
+      console.log("ws message", message);
+      if (message?.type === "broadcast-frontend-visit") {
+        setLiveVisitCount(Number(message.visitCount));
+      }
+    };
+
+    socket.onclose = () => {
+      console.log("ws disconnected");
+    };
+  }, [socket]);
 
   useEffect(() => {
     if (!personalInfo?.roles) return;
@@ -66,6 +91,14 @@ export default function Hero() {
               <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 border border-accent/20 rounded-full bg-accent/5 text-accent font-mono text-xs animate-fade-up">
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                 Available for opportunities · {personalInfo?.location}
+              </div>
+            )}
+            <br />
+
+            {!!liveVisitCount && (
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 mb-6 border border-green-400/20 rounded-full bg-accent/5 text-green-500 font-mono text-xs animate-fade-up">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                Live profile view · {liveVisitCount}
               </div>
             )}
 
